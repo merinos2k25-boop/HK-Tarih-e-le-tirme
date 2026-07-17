@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazar - Eser Eşleştirme Oyunu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background decorative elements -->
+        <div class="bg-glow-1"></div>
+        <div class="bg-glow-2"></div>
+
+        <header>
+            <div class="header-logo-container">
+                <i class="fa-solid fa-wheat-awn main-logo-icon"></i>
+            </div>
+            <h1>Hakan'ın Projesi</h1>
+            <p class="subtitle">Edebi Eserler Eşleştirme Platformu</p>
+            <p class="author-credits">Hakan Korkmaz Tarafından geliştirilmiştir</p>
+        </header>
+
+        <!-- Main Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-target="dashboard">
+                <i class="fa-solid fa-house"></i> Ana Sayfa
+            </button>
+            <button class="tab-btn" data-target="matching">
+                <i class="fa-solid fa-puzzle-piece"></i> Eşleştirme Oyunu
+            </button>
+            <button class="tab-btn" data-target="quiz">
+                <i class="fa-solid fa-circle-question"></i> Bilgi Yarışı
+            </button>
+        </nav>
+
+        <main class="content-area">
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="tab-content active">
+                <div class="welcome-card">
+                    <div class="welcome-badge">Önemli Eserler</div>
+                    <h2>Akılda Kalıcı Metotlarla Öğren!</h2>
+                    <p>Karahanlı ve Gazneli dönemlerine ait Türk-İslam edebiyatının temel taşlarını eğlenceli ve interaktif oyunlarla hafızana kazı.</p>
+                    <div class="stats-overview">
+                        <div class="stat-box">
+                            <span class="stat-val" id="stats-highscore">0</span>
+                            <span class="stat-lbl">En Yüksek Skor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modes-grid">
+                    <div class="mode-card match-card" onclick="switchTab('matching')">
+                        <div class="mode-icon"><i class="fa-solid fa-clone"></i></div>
+                        <h3>1. Eşleştirme Oyunu</h3>
+                        <p>Zamana karşı yazarları ve eserleri sürükleyerek veya tıklayarak eşleştir.</p>
+                        <span class="mode-action">Oyunu Başlat <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <div class="mode-card quiz-card" onclick="switchTab('quiz')">
+                        <div class="mode-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <h3>2. Bilgi Yarışı</h3>
+                        <p>Öğrendiklerini test et, yüksek skorunu geliştir ve kendini sına.</p>
+                        <span class="mode-action">Yarışa Katıl <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MATCHING GAME SECTION -->
+            <section id="matching" class="tab-content">
+                <div class="game-control-panel">
+                    <div class="game-stats">
+                        <div class="stat"><i class="fa-solid fa-clock"></i> Süre: <span id="match-timer">00:00</span></div>
+                        <div class="stat"><i class="fa-solid fa-circle-check"></i> Doğru: <span id="match-score">0/8</span></div>
+                        <div class="stat"><i class="fa-solid fa-fire"></i> Kombo: <span id="match-combo">x1</span></div>
+                    </div>
+                    <button class="action-btn restart-btn" onclick="startMatchingGame()">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Yeniden Başlat
+                    </button>
+                </div>
+
+                <div class="matching-container">
+                    <div class="matching-col" id="authors-column">
+                        <h3>Yazarlar</h3>
+                        <!-- Generated Dynamically -->
+                    </div>
+                    
+                    <div class="matching-col" id="works-column">
+                        <h3>Eserler</h3>
+                        <!-- Generated Dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUIZ SECTION -->
+            <section id="quiz" class="tab-content">
+                <div class="quiz-start-screen" id="quiz-start">
+                    <div class="quiz-icon-large"><i class="fa-solid fa-rocket"></i></div>
+                    <h2>Kendini Test Etmeye Hazır mısın?</h2>
+                    <p>8 eseri kapsayan, her soru için 15 saniyelik süre sınırının olduğu heyecanlı bir test seni bekliyor.</p>
+                    <button class="action-btn start-quiz-btn" onclick="startQuiz()">
+                        <i class="fa-solid fa-play"></i> Testi Başlat
+                    </button>
+                </div>
+
+                <div class="quiz-active-screen hidden" id="quiz-active">
+                    <div class="quiz-progress-bar-container">
+                        <div class="quiz-progress-bar" id="quiz-progress"></div>
+                    </div>
+                    <div class="quiz-header">
+                        <span class="quiz-question-num" id="quiz-question-counter">Soru 1 / 8</span>
+                        <span class="quiz-timer" id="quiz-question-timer"><i class="fa-solid fa-hourglass-half"></i> 15</span>
+                    </div>
+                    <div class="quiz-card-content">
+                        <h3 id="quiz-question-text">Yazar Ahmet Yesevi'nin en önemli eseri hangisidir?</h3>
+                        <div class="quiz-options" id="quiz-options-container">
+                            <!-- Options generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-result-screen hidden" id="quiz-result">
+                    <div class="result-badge" id="result-emoji"><i class="fa-solid fa-trophy"></i></div>
+                    <h2 id="result-title">Tebrikler!</h2>
+                    <p id="result-desc">Testi başarıyla tamamladın.</p>
+                    
+                    <div class="result-stats">
+                        <div class="stat-box">
+                            <span class="stat-val" id="result-score">0/8</span>
+                            <span class="stat-lbl">Doğru Sayısı</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-val" id="result-points">0</span>
+                            <span class="stat-lbl">Kazanılan Puan</span>
+                        </div>
+                    </div>
+
+                    <button class="action-btn restart-btn" onclick="startQuiz()">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Tekrar Dene
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Hakan Korkmaz Tarih Proje</p>
+        </footer>
+    </div>
+
+    <!-- Sound Toggle Button -->
+    <button class="sound-toggle" id="sound-btn" onclick="toggleSound()">
+        <i class="fa-solid fa-volume-high"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
